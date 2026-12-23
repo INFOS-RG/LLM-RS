@@ -1,0 +1,8 @@
+TASK: NEXT
+User profile:
+{profile}
+
+Recent interactions (oldest first):
+{recent}
+
+Explain what the user is likely to choose next, then name the item.

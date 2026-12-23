@@ -1,0 +1,9 @@
+TASK: RANK
+A user interacted with these items, oldest first:
+{history}
+
+Candidates:
+{candidates}
+
+Rank the candidates by how likely the user is to interact with each next.
+Reply with candidate numbers only, best first, separated by commas.

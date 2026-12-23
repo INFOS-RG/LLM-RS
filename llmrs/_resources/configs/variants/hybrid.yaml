@@ -1,0 +1,4 @@
+# Fine-tuned Phi-2 profiler, frozen API model for reasoning and synthesis.
+variant: hybrid
+llm:
+  profile: {backend: hf, model: microsoft/phi-2, adapter: "profiler/{dataset}"}

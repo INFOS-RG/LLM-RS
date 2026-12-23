@@ -1,0 +1,7 @@
+# LoRA fine-tuned LLaMA-2-7B for every LLM stage.
+variant: ft
+llm:
+  profile:   {backend: hf, model: meta-llama/Llama-2-7b-hf, adapter: "reasoner/{dataset}"}
+  reasoning: {backend: hf, model: meta-llama/Llama-2-7b-hf, adapter: "reasoner/{dataset}"}
+  synthesis: {backend: hf, model: meta-llama/Llama-2-7b-hf, adapter: "reasoner/{dataset}"}
+reasoning: {concurrency: 1}

@@ -1,0 +1,2 @@
+dataset: {name: kuaisar, loader: kuaisar, sample_users: 5929}
+multimodal: {enabled: true}

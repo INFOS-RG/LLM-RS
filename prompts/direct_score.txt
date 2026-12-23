@@ -1,0 +1,12 @@
+TASK: SCORE
+User profile:
+{profile}
+
+Candidate item:
+{item}
+
+Retrieved facts:
+{facts}
+
+Score this item for this user from 1 (poor fit) to 10 (excellent fit).
+Reply with JSON only: {{"score": <integer>}}

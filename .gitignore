@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.env
+data/raw/*/*
+data/processed/*/*
+data/embeddings/*/*
+data/annotations/*/*
+checkpoints/*/*
+results/*/*
+!data/raw/kuaisar/media/
+data/raw/kuaisar/media/*/*
+!**/.gitkeep
+!results/tables/*.csv
+
+build/
+dist/

@@ -1,0 +1,11 @@
+TASK: PROFILE
+Analyze the user's interaction history and item details. Extract their core preferences.
+
+Salient earlier interactions:
+{salient}
+
+Recent interactions (oldest first):
+{recent}
+
+Reply with one JSON object only, using exactly these keys:
+{{"dominant_categories": [], "preferred_attributes": {{}}, "quality_indicators": [], "observed_negatives": [], "temporal_pattern": ""}}

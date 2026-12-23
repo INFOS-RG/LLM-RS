@@ -1,0 +1,2 @@
+ablation_name: no_cot
+ablation: {use_cot: false}

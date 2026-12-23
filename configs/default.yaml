@@ -1,0 +1,138 @@
+# Base configuration. Dataset, variant and ablation files are merged on top;
+# any key can also be overridden on the command line with --set a.b=value.
+seed: 42
+seeds: [42, 43, 44, 45, 46]
+variant: rag
+ablation_name: null
+
+paths:
+  raw: data/raw
+  processed: data/processed
+  embeddings: data/embeddings
+  annotations: data/annotations
+  checkpoints: checkpoints
+  results: results
+  prompts: prompts
+
+dataset:
+  name: ml-1m
+  loader: ml1m
+  min_user: 5
+  min_item: 5
+  iterative_core: true
+  sample_users: null
+
+history:
+  max_length: 50
+
+profiling:
+  recent_items: 20          # L
+  salient_items: 10         # m
+  w_cooccurrence: 0.6
+  w_tfidf: 0.4
+  cooccurrence_window: 5
+  item_chars: 160
+  temperature: 0.0
+  max_tokens: 600
+
+retriever:
+  backend: transformer      # transformer | hashing
+  model: sentence-transformers/all-MiniLM-L6-v2
+  max_length: 256
+  candidates: 100
+  facts_top_k: 5
+  epochs: 5
+  lr: 2.0e-5
+  batch_size: 64
+  temperature: 0.07
+  max_pairs_per_user: 10
+
+reasoning:
+  runs: 2
+  temperature: 0.3
+  max_tokens: 500
+  concurrency: 8
+
+ranking:
+  alpha: 0.6
+  beta: 0.3
+  gamma: 0.1
+  top_k: 10
+  quality_model: bert       # bert | overlap
+
+synthesis:
+  temperature: 0.3
+  max_tokens: 200
+
+llm:
+  cache: true
+  profile:   {backend: openai, model: "${OPENAI_MODEL}"}
+  reasoning: {backend: openai, model: "${OPENAI_MODEL}"}
+  synthesis: {backend: openai, model: "${OPENAI_MODEL}"}
+  teacher:   {backend: openai, model: "${OPENAI_MODEL}"}
+
+ablation:
+  use_profile: true
+  use_cot: true
+  use_rerank: true
+  use_facts: true
+  profile_only: false
+
+evaluation:
+  protocol: sampled         # sampled: target + N negatives | full: whole catalogue
+  negatives: 99
+  ks: [1, 5, 10]
+  max_users: null
+
+finetune:
+  lora_r: 8
+  lora_alpha: 16
+  target_modules: [q_proj, v_proj]
+  lr: 2.0e-4
+  micro_batch: 4
+  accumulation: 8
+  epochs: 10
+  patience: 3
+  warmup_ratio: 0.1
+  max_length: 2048
+  item_loss_weight: 1.0
+  supervision_users: 5000
+  val_users: 50              # users scored after every epoch for early stopping
+  val_negatives: 19          # sampled negatives per validation user
+
+baselines:
+  hidden: 64
+  layers: 2
+  heads: 2
+  dropout: 0.2
+  lr: 1.0e-3
+  batch_size: 128
+  epochs: 200
+  patience: 10
+  mask_prob: 0.2
+  experts: 4
+
+evaluator:
+  model: bert-base-uncased
+  epochs: 5
+  lr: 2.0e-5
+  batch_size: 16
+  max_length: 384
+  calibration_size: 500
+  test_size: 500
+  decorrelation_weight: 0.1
+
+multimodal:
+  enabled: false
+  modalities: [visual, audio]
+  clip_model: openai/clip-vit-base-patch32
+  beats_repo: null          # folder containing BEATs.py
+  beats_checkpoint: null
+  frames_per_item: 4
+  hidden: 256
+  heads: 8
+  layers: 2
+  soft_tokens: 4
+
+explanation_eval:
+  nli_model: microsoft/deberta-large-mnli   # "overlap" selects the lexical scorer

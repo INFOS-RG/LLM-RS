@@ -1,0 +1,21 @@
+TASK: EVALUATE
+Evaluate whether the candidate item fits the user profile. Rely only on the facts listed.
+
+User profile:
+{profile}
+
+Candidate item:
+{item}
+
+Retrieved facts:
+{facts}
+
+Reasoning steps:
+1. Category Alignment
+2. Attribute Match
+3. Quality Consistency
+4. Negative Avoidance
+5. Novelty/Serendipity Balance
+
+Reply with one JSON object only:
+{{"steps": {{"category_alignment": "", "attribute_match": "", "quality_consistency": "", "negative_avoidance": "", "novelty_balance": ""}}, "score": <integer 1-10>, "summary": "<one sentence justifying the score>"}}

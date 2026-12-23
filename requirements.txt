@@ -1,0 +1,16 @@
+torch>=2.1
+transformers>=4.40,<5
+peft>=0.10
+numpy
+pandas
+scipy
+scikit-learn
+PyYAML
+openai>=1.40
+matplotlib
+# multimodal feature extraction
+pillow
+soundfile
+# tests
+pytest
+tokenizers

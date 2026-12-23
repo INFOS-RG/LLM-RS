@@ -1,0 +1,11 @@
+TASK: EXPLAIN
+Turn the analysis into a concise, friendly explanation (2-3 sentences) addressed to the user.
+Highlight the most compelling reasons and state only what the facts support.
+
+Item: {item}
+Facts:
+{facts}
+Analysis:
+{reasoning}
+
+Explanation:
